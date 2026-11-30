@@ -6,6 +6,7 @@
 //   id              — числовой идентификатор;
 //   title           — название сборника;
 //   category        — раздел/подраздел (slug, как в ссылках каталога);
+//   description     — краткое описание для карточки;
 //   price           — цена в рублях до скидки;
 //   discountPercent — скидка в процентах (0 — без скидки);
 //   rating          — рейтинг от 0 до 5;
@@ -19,6 +20,7 @@ const products = [
     id: 1,
     title: 'AI Engineering: базовый сборник',
     category: 'engineering/ai-engineering',
+    description: 'Введение в инженерию искусственного интеллекта: от нейросетей до этики ИИ.',
     price: 1490,
     discountPercent: 10,
     rating: 4.8,
@@ -36,6 +38,7 @@ const products = [
     id: 2,
     title: 'Web Development: полный сборник',
     category: 'engineering/web-development',
+    description: 'Фронтенд и бэкенд с нуля: HTML, CSS, JavaScript и практика на проектах.',
     price: 1390,
     discountPercent: 0,
     rating: 4.7,
@@ -52,6 +55,7 @@ const products = [
     id: 3,
     title: 'Системный дизайн: сборник архитектора',
     category: 'engineering/system-design',
+    description: 'Проектирование масштабируемых систем: от кэширования до шардирования.',
     price: 1590,
     discountPercent: 0,
     rating: 4.9,
@@ -68,6 +72,7 @@ const products = [
     id: 4,
     title: 'Generative AI: сборник',
     category: 'engineering/ai-engineering',
+    description: 'Генеративные модели и LLM-приложения: промптинг, RAG, агенты.',
     price: 1690,
     discountPercent: 15,
     rating: 4.7,
@@ -84,6 +89,7 @@ const products = [
     id: 5,
     title: 'ML Engineering: практический сборник',
     category: 'engineering/ml-engineering',
+    description: 'Классическое машинное обучение и вывод моделей в продакшн.',
     price: 1790,
     discountPercent: 0,
     rating: 4.6,
@@ -100,6 +106,7 @@ const products = [
     id: 6,
     title: 'Data Science: стартовый сборник',
     category: 'data/data-science',
+    description: 'Анализ данных и визуализация: первый сборник для аналитика.',
     price: 1290,
     discountPercent: 0,
     rating: 4.5,
@@ -116,6 +123,7 @@ const products = [
     id: 7,
     title: 'Кибербезопасность: базовый сборник',
     category: 'engineering/security',
+    description: 'Основы защиты приложений: угрозы, уязвимости, практики hardening.',
     price: 1450,
     discountPercent: 0,
     rating: 4.4,
@@ -132,6 +140,7 @@ const products = [
     id: 8,
     title: 'IoT Engineering: практический сборник',
     category: 'engineering/iot',
+    description: 'Интернет вещей: датчики, микроконтроллеры и облачные пайплайны.',
     price: 1190,
     discountPercent: 0,
     rating: 4.3,

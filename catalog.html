@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -45,164 +46,40 @@
     <div class="catalog-layout">
       <aside class="catalog-filters" aria-label="Фильтры каталога">
         <h2 class="catalog-filters__title">Фильтры</h2>
-        <form class="catalog-filters__form" action="#" method="get">
+        <form class="catalog-filters__form" id="catalog-filters" action="#" method="get">
+          <div class="catalog-filters__group" role="search">
+            <label class="catalog-filters__legend" for="catalog-search">Поиск</label>
+            <input class="catalog-filters__input" id="catalog-search" name="search" type="search" placeholder="Название или источник" autocomplete="off">
+          </div>
           <fieldset class="catalog-filters__group">
             <legend class="catalog-filters__legend">Тематика</legend>
             <ul class="catalog-filters__list">
-          <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="AI Engineering"> AI Engineering</label></li>
-          <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="Data Science"> Data Science</label></li>
-          <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="ML Engineering"> ML Engineering</label></li>
-          <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="Web Development"> Web Development</label></li>
-          <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="IoT"> IoT</label></li>
-          <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="System Design"> System Design</label></li>
-          <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="Security"> Security</label></li>
+              <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="ai-engineering"> AI Engineering</label></li>
+              <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="data-science"> Data Science</label></li>
+              <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="ml-engineering"> ML Engineering</label></li>
+              <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="web-development"> Web Development</label></li>
+              <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="iot"> IoT</label></li>
+              <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="system-design"> System Design</label></li>
+              <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="security"> Security</label></li>
             </ul>
           </fieldset>
           <fieldset class="catalog-filters__group">
-            <legend class="catalog-filters__legend">Цена</legend>
-            <label class="catalog-filters__label" for="price-min">От, ₽</label>
-            <input class="catalog-filters__input" id="price-min" name="price-min" type="number" min="0" step="100" placeholder="0">
-            <label class="catalog-filters__label" for="price-max">До, ₽</label>
-            <input class="catalog-filters__input" id="price-max" name="price-max" type="number" min="0" step="100" placeholder="2000">
+            <legend class="catalog-filters__legend">Сортировка</legend>
+            <select class="catalog-filters__select" id="catalog-sort" name="sort" aria-label="Сортировка списка сборников">
+              <option value="">По умолчанию</option>
+              <option value="price-asc">Цена: сначала дешевле</option>
+              <option value="price-desc">Цена: сначала дороже</option>
+              <option value="rating-desc">По рейтингу</option>
+              <option value="title-asc">По названию (А–Я)</option>
+            </select>
           </fieldset>
-          <button class="button button--primary" type="button" disabled>Применить (в КР №4)</button>
+          <button class="button button--secondary" type="button" id="filters-reset">Сбросить</button>
         </form>
       </aside>
       <section class="catalog-products" aria-label="Список сборников">
-        <div class="products-grid">
-        <article class="product-card product-card--featured">
-          <span class="badge badge--hit product-card__badge">Хит</span>
-          <picture class="product-card__picture"><source type="image/avif" srcset="images/ai-engineering-400.avif 400w, images/ai-engineering-800.avif 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="images/ai-engineering-400.webp 400w, images/ai-engineering-800.webp 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><img class="product-card__image" src="images/ai-engineering-400.jpg" srcset="images/ai-engineering-400.jpg 400w, images/ai-engineering-800.jpg 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" alt="Обложка сборника «AI Engineering: базовый сборник»" width="400" height="260" loading="lazy"></picture>
-          <p class="product-card__category"><a class="product-card__category-link" href="category.html">Engineering → AI Engineering</a></p>
-          <h3 class="product-card__title">AI Engineering: базовый сборник</h3>
-          <p class="product-card__description">Введение в инженерию искусственного интеллекта: от нейросетей до этики ИИ.</p>
-          <ul class="product-card__sources">
-            <li>microsoft/AI-For-Beginners</li>
-            <li>Russell, Norvig «AI: A Modern Approach»</li>
-            <li>Goodfellow et al. «Deep Learning»</li>
-          </ul>
-          <p class="product-card__price">1 490 ₽</p>
-          <div class="product-card__actions">
-            <a class="button button--secondary" href="product.html">Подробнее</a>
-            <button class="button button--primary product-card__button" type="button" data-product="AI Engineering: базовый сборник">Заказать</button>
-          </div>
-        </article>
-        <article class="product-card product-card--discount">
-          <span class="badge badge--sale product-card__badge">Скидка</span>
-          <picture class="product-card__picture"><source type="image/avif" srcset="images/generative-ai-400.avif 400w, images/generative-ai-800.avif 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="images/generative-ai-400.webp 400w, images/generative-ai-800.webp 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><img class="product-card__image" src="images/generative-ai-400.jpg" srcset="images/generative-ai-400.jpg 400w, images/generative-ai-800.jpg 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" alt="Обложка сборника «Generative AI: сборник»" width="400" height="260" loading="lazy"></picture>
-          <p class="product-card__category"><a class="product-card__category-link" href="category.html">Engineering → AI Engineering</a></p>
-          <h3 class="product-card__title">Generative AI: сборник</h3>
-          <p class="product-card__description">Генеративные модели и LLM-приложения: промптинг, RAG, агенты.</p>
-          <ul class="product-card__sources">
-            <li>microsoft/generative-ai-for-beginners</li>
-            <li>Lilian Weng «LLM Powered Autonomous Agents»</li>
-            <li>Prompt Engineering Guide</li>
-          </ul>
-          <p class="product-card__price">1 690 ₽</p>
-          <div class="product-card__actions">
-            <a class="button button--secondary" href="product.html">Подробнее</a>
-            <button class="button button--primary product-card__button" type="button" data-product="Generative AI: сборник">Заказать</button>
-          </div>
-        </article>
-        <article class="product-card">
-          <span class="badge badge--new product-card__badge">Новинка</span>
-          <picture class="product-card__picture"><source type="image/avif" srcset="images/ml-engineering-400.avif 400w, images/ml-engineering-800.avif 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="images/ml-engineering-400.webp 400w, images/ml-engineering-800.webp 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><img class="product-card__image" src="images/ml-engineering-400.jpg" srcset="images/ml-engineering-400.jpg 400w, images/ml-engineering-800.jpg 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" alt="Обложка сборника «ML Engineering: практический сборник»" width="400" height="260" loading="lazy"></picture>
-          <p class="product-card__category"><a class="product-card__category-link" href="category.html">Engineering → ML Engineering</a></p>
-          <h3 class="product-card__title">ML Engineering: практический сборник</h3>
-          <p class="product-card__description">Классическое машинное обучение и вывод моделей в продакшн.</p>
-          <ul class="product-card__sources">
-            <li>microsoft/ML-For-Beginners</li>
-            <li>Géron «Hands-On Machine Learning»</li>
-            <li>Made With ML</li>
-          </ul>
-          <p class="product-card__price">1 790 ₽</p>
-          <div class="product-card__actions">
-            <a class="button button--secondary" href="product.html">Подробнее</a>
-            <button class="button button--primary product-card__button" type="button" data-product="ML Engineering: практический сборник">Заказать</button>
-          </div>
-        </article>
-        <article class="product-card">
-          <picture class="product-card__picture"><source type="image/avif" srcset="images/data-science-400.avif 400w, images/data-science-800.avif 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="images/data-science-400.webp 400w, images/data-science-800.webp 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><img class="product-card__image" src="images/data-science-400.jpg" srcset="images/data-science-400.jpg 400w, images/data-science-800.jpg 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" alt="Обложка сборника «Data Science: стартовый сборник»" width="400" height="260" loading="lazy"></picture>
-          <p class="product-card__category">Data → Data Science</p>
-          <h3 class="product-card__title">Data Science: стартовый сборник</h3>
-          <p class="product-card__description">Анализ данных и визуализация: первый сборник для аналитика.</p>
-          <ul class="product-card__sources">
-            <li>microsoft/Data-Science-For-Beginners</li>
-            <li>VanderPlas «Python Data Science Handbook»</li>
-            <li>Kaggle Learn</li>
-          </ul>
-          <p class="product-card__price">1 290 ₽</p>
-          <div class="product-card__actions">
-            <a class="button button--secondary" href="product.html">Подробнее</a>
-            <button class="button button--primary product-card__button" type="button" data-product="Data Science: стартовый сборник">Заказать</button>
-          </div>
-        </article>
-        <article class="product-card">
-          <span class="badge badge--new product-card__badge">Новинка</span>
-          <picture class="product-card__picture"><source type="image/avif" srcset="images/web-development-400.avif 400w, images/web-development-800.avif 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="images/web-development-400.webp 400w, images/web-development-800.webp 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><img class="product-card__image" src="images/web-development-400.jpg" srcset="images/web-development-400.jpg 400w, images/web-development-800.jpg 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" alt="Обложка сборника «Web Development: полный сборник»" width="400" height="260" loading="lazy"></picture>
-          <p class="product-card__category"><a class="product-card__category-link" href="category.html">Engineering → Web Development</a></p>
-          <h3 class="product-card__title">Web Development: полный сборник</h3>
-          <p class="product-card__description">Фронтенд и бэкенд с нуля: HTML, CSS, JavaScript и практика на проектах.</p>
-          <ul class="product-card__sources">
-            <li>microsoft/Web-Dev-For-Beginners</li>
-            <li>MDN Web Docs</li>
-            <li>Haverbeke «Eloquent JavaScript»</li>
-          </ul>
-          <p class="product-card__price">1 390 ₽</p>
-          <div class="product-card__actions">
-            <a class="button button--secondary" href="product.html">Подробнее</a>
-            <button class="button button--primary product-card__button" type="button" data-product="Web Development: полный сборник">Заказать</button>
-          </div>
-        </article>
-        <article class="product-card">
-          <picture class="product-card__picture"><source type="image/avif" srcset="images/iot-engineering-400.avif 400w, images/iot-engineering-800.avif 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="images/iot-engineering-400.webp 400w, images/iot-engineering-800.webp 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><img class="product-card__image" src="images/iot-engineering-400.jpg" srcset="images/iot-engineering-400.jpg 400w, images/iot-engineering-800.jpg 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" alt="Обложка сборника «IoT Engineering: практический сборник»" width="400" height="260" loading="lazy"></picture>
-          <p class="product-card__category"><a class="product-card__category-link" href="category.html">Engineering → IoT</a></p>
-          <h3 class="product-card__title">IoT Engineering: практический сборник</h3>
-          <p class="product-card__description">Интернет вещей: датчики, микроконтроллеры и облачные пайплайны.</p>
-          <ul class="product-card__sources">
-            <li>microsoft/IoT-For-Beginners</li>
-            <li>«Designing Connected Products»</li>
-            <li>Azure IoT documentation</li>
-          </ul>
-          <p class="product-card__price">1 190 ₽</p>
-          <div class="product-card__actions">
-            <a class="button button--secondary" href="product.html">Подробнее</a>
-            <button class="button button--primary product-card__button" type="button" data-product="IoT Engineering: практический сборник">Заказать</button>
-          </div>
-        </article>
-        <article class="product-card">
-          <picture class="product-card__picture"><source type="image/avif" srcset="images/system-design-400.avif 400w, images/system-design-800.avif 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="images/system-design-400.webp 400w, images/system-design-800.webp 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><img class="product-card__image" src="images/system-design-400.jpg" srcset="images/system-design-400.jpg 400w, images/system-design-800.jpg 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" alt="Обложка сборника «Системный дизайн: сборник архитектора»" width="400" height="260" loading="lazy"></picture>
-          <p class="product-card__category"><a class="product-card__category-link" href="category.html">Engineering → System Design</a></p>
-          <h3 class="product-card__title">Системный дизайн: сборник архитектора</h3>
-          <p class="product-card__description">Проектирование масштабируемых систем: от кэширования до шардирования.</p>
-          <ul class="product-card__sources">
-            <li>donnemartin/system-design-primer</li>
-            <li>Kleppmann «Designing Data-Intensive Applications»</li>
-            <li>ByteByteGo</li>
-          </ul>
-          <p class="product-card__price">1 590 ₽</p>
-          <div class="product-card__actions">
-            <a class="button button--secondary" href="product.html">Подробнее</a>
-            <button class="button button--primary product-card__button" type="button" data-product="Системный дизайн: сборник архитектора">Заказать</button>
-          </div>
-        </article>
-        <article class="product-card">
-          <picture class="product-card__picture"><source type="image/avif" srcset="images/cybersecurity-400.avif 400w, images/cybersecurity-800.avif 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="images/cybersecurity-400.webp 400w, images/cybersecurity-800.webp 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"><img class="product-card__image" src="images/cybersecurity-400.jpg" srcset="images/cybersecurity-400.jpg 400w, images/cybersecurity-800.jpg 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" alt="Обложка сборника «Кибербезопасность: базовый сборник»" width="400" height="260" loading="lazy"></picture>
-          <p class="product-card__category"><a class="product-card__category-link" href="category.html">Engineering → Security</a></p>
-          <h3 class="product-card__title">Кибербезопасность: базовый сборник</h3>
-          <p class="product-card__description">Основы защиты приложений: угрозы, уязвимости, практики hardening.</p>
-          <ul class="product-card__sources">
-            <li>microsoft/Security-101</li>
-            <li>OWASP Top 10</li>
-            <li>«The Web Application Hacker's Handbook»</li>
-          </ul>
-          <p class="product-card__price">1 450 ₽</p>
-          <div class="product-card__actions">
-            <a class="button button--secondary" href="product.html">Подробнее</a>
-            <button class="button button--primary product-card__button" type="button" data-product="Кибербезопасность: базовый сборник">Заказать</button>
-          </div>
-        </article>
-        </div>
+        <p class="catalog-count" id="catalog-count" role="status"></p>
+        <div class="products-grid" id="products-grid"></div>
+        <p class="catalog-empty" id="catalog-empty" aria-live="polite" hidden>Ничего не найдено. Попробуйте изменить запрос или сбросить фильтры.</p>
       </section>
     </div>
   </main>
