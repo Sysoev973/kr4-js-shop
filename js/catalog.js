@@ -141,12 +141,12 @@ if (productsGrid) {
     moreLink.className = 'button button--secondary';
     moreLink.href = 'product.html';
     moreLink.textContent = 'Подробнее';
-    const orderButton = document.createElement('button');
-    orderButton.className = 'button button--primary product-card__button';
-    orderButton.type = 'button';
-    orderButton.dataset.product = item.title;
-    orderButton.textContent = 'Заказать';
-    actions.append(moreLink, orderButton);
+    const cartButtonEl = document.createElement('button');
+    cartButtonEl.className = 'button button--primary product-card__button';
+    cartButtonEl.type = 'button';
+    cartButtonEl.dataset.cartId = item.id;
+    cartButtonEl.textContent = 'В корзину';
+    actions.append(moreLink, cartButtonEl);
     card.append(actions);
 
     return card;
@@ -159,6 +159,8 @@ if (productsGrid) {
     countElement.textContent = 'Найдено: ' + list.length + ' '
       + pluralize(list.length, ['сборник', 'сборника', 'сборников']);
     emptyElement.hidden = list.length > 0;
+    // Восстановить подписи «В корзине» на свежих карточках (js/cart.js)
+    if (typeof updateCartButtons === 'function') updateCartButtons();
   };
 
   const update = () => renderProducts(applyFilters(products, filterState));
