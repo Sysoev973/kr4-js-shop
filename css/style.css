@@ -256,3 +256,21 @@ a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visib
 /* ===== Адаптивность ===== */
 /* Все адаптивные правила (Mobile First, @media min-width) вынесены в css/responsive.css,
    который подключается после этого файла на всех страницах. */
+
+/* ===== Корзина: кнопка в шапке и диалог (КР №4) ===== */
+.cart-button { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 8px 12px; font: inherit; font-size: 14px; color: var(--color-text); background: transparent; border: 1px solid var(--color-border); border-radius: var(--radius-sm); cursor: pointer; transition: border-color .2s, color .2s; }
+.cart-button:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.cart-button__icon { flex: none; }
+.cart-button__count { min-width: 20px; padding: 1px 6px; font-size: 12px; font-weight: bold; text-align: center; color: var(--color-on-dark); background: var(--color-primary); border-radius: 999px; }
+.cart-button__count[hidden] { display: none; }
+.button--in-cart { border-color: var(--color-success); box-shadow: inset 0 0 0 1px var(--color-success); }
+.cart-dialog__empty { margin: 0 0 var(--space-md); color: var(--color-muted); }
+.cart-dialog__list { display: grid; gap: var(--space-sm); margin: 0 0 var(--space-md); padding: 0; list-style: none; }
+.cart-dialog__item { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--color-border); }
+.cart-dialog__item-info { display: grid; gap: 2px; }
+.cart-dialog__item-title { font-weight: bold; }
+.cart-dialog__item-meta { font-size: 13px; color: var(--color-muted); }
+.cart-dialog__item-side { display: flex; flex: none; align-items: center; gap: var(--space-sm); }
+.cart-dialog__item-sum { white-space: nowrap; }
+.cart-dialog__total { margin: 0 0 var(--space-md); font-size: 18px; font-weight: bold; text-align: right; }
+.cart-dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-sm); }

@@ -94,3 +94,10 @@ img, video { max-width: 100%; height: auto; }
 @media (min-width: 1024px) {
   .products-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* --- Корзина: на мобильном кнопка рядом с бургером --- */
+.cart-button { position: absolute; top: 10px; right: calc(var(--space-md) + 52px); }
+
+@media (min-width: 700px) {
+  .cart-button { position: static; }
+}
