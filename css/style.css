@@ -3,6 +3,7 @@
    почти чёрный тёплый фон, золотые волосяные линии, акцентная
    serif-типографика, палитра «тёмный бархат + золото Triforce». */
 :root {
+  color-scheme: dark;
   --color-primary: #e0b23e;
   --color-primary-dark: #b57e1c;
   --color-text: #cdc2a8;
@@ -37,6 +38,32 @@
   --font-heading: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
   --container-width: 1100px;
   --header-height: 64px;
+}
+
+/* ===== Светлая тема «чернила + ржавчина» (палитра из kr3-responsive-shop) ===== */
+/* Тёмная тема остаётся в :root, здесь переопределяются только цвета. */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-primary: #1d1b17;
+  --color-primary-dark: #000000;
+  --color-text: #23211c;
+  --color-bg: #faf9f6;
+  --color-bg-alt: #f1eee7;
+  --color-bg-hero: #f4f1ea;
+  --color-border: #ddd8cc;
+  --color-danger: #a11d1d;
+  --color-success: #1e6b3a;
+  --color-muted: #6f6a5e;
+  --color-disabled: #c9c4b8;
+  --color-hit: #1d1b17;
+  --color-new: #1e6b3a;
+  --color-sale: #a11d1d;
+  --color-accent: #a84412;
+  --color-accent-hover: #c24e14;
+  --color-accent-dark: #8f3a0e;
+  --color-surface-dark: #1d1b17;
+  --color-on-dark: #f5f3ec;
+  --color-on-dark-muted: #b3ada0;
 }
 
 /* ===== База ===== */
@@ -242,7 +269,7 @@ a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visib
 .order-dialog::backdrop { background: rgba(0,0,0,.65); }
 .order-dialog__title { margin-top: 0; font-weight: normal; }
 
-.success-message { position: fixed; bottom: var(--space-lg); left: 50%; transform: translateX(-50%); z-index: 250; margin: 0; padding: 12px var(--space-lg); background: #122012; color: var(--color-success); border: 1px solid var(--color-success); border-radius: var(--radius-sm); }
+.success-message { position: fixed; bottom: var(--space-lg); left: 50%; transform: translateX(-50%); z-index: 250; margin: 0; padding: 12px var(--space-lg); background: var(--color-bg); color: var(--color-success); border: 1px solid var(--color-success); border-radius: var(--radius-sm); }
 .success-message[hidden] { display: none; }
 
 /* ===== Кнопка «Наверх» (fixed + z-index) ===== */
@@ -274,3 +301,8 @@ a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visib
 .cart-dialog__item-sum { white-space: nowrap; }
 .cart-dialog__total { margin: 0 0 var(--space-md); font-size: 18px; font-weight: bold; text-align: right; }
 .cart-dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-sm); }
+
+/* ===== Переключатель темы (КР №4) ===== */
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px; color: var(--color-text); background: transparent; border: 1px solid var(--color-border); border-radius: var(--radius-sm); cursor: pointer; transition: border-color .2s, color .2s; }
+.theme-toggle:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.theme-toggle__icon[hidden] { display: none; }

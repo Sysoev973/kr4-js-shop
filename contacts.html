@@ -9,6 +9,21 @@
   <meta property="og:title" content="Контакты — Compendium">
   <meta property="og:description" content="Адрес, телефон и форма обратной связи магазина Compendium.">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <script>
+    // Тема до отрисовки, чтобы не было мигания (осознанное исключение
+    // из правила «только внешние скрипты», см. README)
+    (function () {
+      try {
+        var theme = localStorage.getItem('compendium_theme');
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/data.js" defer></script>
