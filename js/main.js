@@ -54,6 +54,72 @@ if (jsMessage) {
     + ', источников: ' + summary.sourcesCount + ')';
 }
 
+// --- Переключатель тёмной/светлой темы (КР №4) ---
+// Тема применяется инлайн-скриптом в <head> до отрисовки (data-theme на <html>),
+// здесь — кнопка в шапке и сохранение выбора в localStorage.
+const THEME_KEY = 'compendium_theme';
+const THEME_SVG_NS = 'http://www.w3.org/2000/svg';
+const themeHeader = document.querySelector('.site-header__inner');
+
+if (themeHeader) {
+  const buildThemeIcon = (shapes) => {
+    const svg = document.createElementNS(THEME_SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '20');
+    svg.setAttribute('height', '20');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.classList.add('theme-toggle__icon');
+    shapes.forEach(([tag, attrs]) => {
+      const shape = document.createElementNS(THEME_SVG_NS, tag);
+      Object.entries(attrs).forEach(([name, value]) => shape.setAttribute(name, value));
+      svg.append(shape);
+    });
+    return svg;
+  };
+
+  const sunIcon = buildThemeIcon([
+    ['circle', { cx: 12, cy: 12, r: 4 }],
+    ['path', { d: 'M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4' }]
+  ]);
+  const moonIcon = buildThemeIcon([
+    ['path', { d: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z' }]
+  ]);
+
+  const themeToggle = document.createElement('button');
+  themeToggle.type = 'button';
+  themeToggle.className = 'theme-toggle';
+  themeToggle.setAttribute('aria-label', 'Переключить тему');
+  themeToggle.append(sunIcon, moonIcon);
+  themeHeader.append(themeToggle);
+
+  // aria-pressed="true" — тёмная тема активна;
+  // иконка показывает, к какой теме произойдёт переход
+  const applyTheme = (theme) => {
+    const isDark = theme !== 'light';
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    themeToggle.setAttribute('aria-pressed', String(isDark));
+    sunIcon.hidden = !isDark;
+    moonIcon.hidden = isDark;
+  };
+
+  themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (error) {
+      console.warn('Тема: не удалось сохранить выбор:', error);
+    }
+    applyTheme(next);
+  });
+
+  applyTheme(document.documentElement.dataset.theme);
+}
+
 // --- Бургер-меню (без JS меню остаётся открытым) ---
 const siteHeader = document.querySelector('.site-header');
 const navToggle = document.querySelector('.nav-toggle');
