@@ -27,7 +27,7 @@ kr4-js-shop/
 ├── sitemap.xml     — карта сайта
 ├── css/style.css   — базовые стили (переменные, БЭМ, Flex/Grid)
 ├── css/responsive.css — адаптивная вёрстка (Mobile First), подключается после style.css
-├── js/data.js      — объект сборника (данные), подключается первым
+├── js/data.js      — массив products (8 сборников) + объект product, подключается первым
 ├── js/main.js      — функции расчёта, вывод в консоль и на страницу, UI-логика
 ├── images/         — обложки (AVIF/WebP/JPEG), hero, favicon
 ├── lighthouse/     — HTML-отчёты Lighthouse (Accessibility)
@@ -39,7 +39,7 @@ kr4-js-shop/
 
 Подключение на всех страницах через `defer` в порядке зависимости: сначала `js/data.js` (данные), затем `js/main.js` (логика).
 
-**Данные** (`js/data.js`): объект сборника `product` — строки (`title`, `category`), числа (`price`, `discountPercent`, `rating`), логическое значение (`isAvailable`), массив источников (`sources`).
+**Данные** (`js/data.js`): массив `products` — 8 сборников (как в `catalog.html`). Поля каждого объекта: `id`, `title`, `category`, `price`, `discountPercent`, `rating`, `isAvailable`, `sources` (массив), `image` (базовое имя обложки без пути и размера: файлы `images/<image>-400.jpg`, `-800.jpg` и их WebP/AVIF-варианты), `badge` (`'Хит'` / `'Новинка'` / `'Скидка'` / `null`). Отдельная константа `product = products[0]` сохранена для учебного блока ПЗ №15 (вывод в консоль и `.js-message` на главной).
 
 **Функции** (`js/main.js`) — арифметические операторы, сравнение и логика:
 
@@ -116,5 +116,7 @@ HTML5, CSS3 (переменные, Flexbox, Grid, sticky/fixed), JavaScript (о�
 - Этап 4 (ПЗ №15, начало КР №4): проект перенесён в репозиторий `kr4-js-shop`; добавлены `js/data.js` (объект сборника) и функции в `js/main.js` (`formatPrice`, `calculateDiscount`, `calculateFinalPrice`, `getProductStatus`, `createProductSummary`); подключение через `defer` в порядке `data.js` → `main.js`; учебный вывод в консоль (`console.log`, `console.table`) и в блок `.js-message` на главной — только через `textContent` (защита от XSS); добавлен favicon. Проверено через консоль браузера (headless Chrome).
 - Рестайлинг: светлая тема заменена на **тёмную** в палитре triforceproject.com («тёмный бархат + золото Triforce»: фон `#0a0908`, акцент `#e0b23e`, текст `#cdc2a8`); перегенерированы все обложки, hero и favicon; повторный Lighthouse (Accessibility) — 100/100, отчёты обновлены в `lighthouse/`.
 
+- Этап 5 (ПЗ №16, данные для фич КР №4, ветка `feature/products-data`): одиночный объект в `js/data.js` заменён на массив `products` из 8 сборников (поля `id`, `title`, `category`, `price`, `discountPercent`, `rating`, `isAvailable`, `sources`, `image`, `badge`); `product = products[0]` оставлен для учебного блока ПЗ №15. Проверка: `products.length === 8`, `console.table(products)` в консоли браузера.
+
 ## Курс
-Проект — продолжение КР №3 (адаптивность, ПЗ №12–14, репозиторий kr3-responsive-shop) и начало КР №4 (JavaScript, ПЗ №15).
+Проект — продолжение КР №3 (адаптивность, ПЗ №12–14, репозиторий kr3-responsive-shop) и начало КР №4 (JavaScript, ПЗ №15–17).
