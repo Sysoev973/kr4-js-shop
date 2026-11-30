@@ -130,13 +130,14 @@ if (orderDialog) {
   const selectedInput = document.getElementById('selected-product');
   const selectedLabel = document.getElementById('selected-product-label');
 
-  document.querySelectorAll('[data-product]').forEach((button) => {
-    button.addEventListener('click', () => {
-      selectedInput.value = button.dataset.product;
-      selectedLabel.textContent = 'Выбран сборник: ' + button.dataset.product;
-      selectedLabel.hidden = false;
-      orderDialog.showModal();
-    });
+  // Делегирование: сработает и для кнопок, отрисованных скриптом (каталог)
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-product]');
+    if (!button) return;
+    selectedInput.value = button.dataset.product;
+    selectedLabel.textContent = 'Выбран сборник: ' + button.dataset.product;
+    selectedLabel.hidden = false;
+    orderDialog.showModal();
   });
 
   document.getElementById('close-order-dialog').addEventListener('click', () => orderDialog.close());
