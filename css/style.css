@@ -306,3 +306,10 @@ a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visib
 .theme-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px; color: var(--color-text); background: transparent; border: 1px solid var(--color-border); border-radius: var(--radius-sm); cursor: pointer; transition: border-color .2s, color .2s; }
 .theme-toggle:hover { color: var(--color-accent); border-color: var(--color-accent); }
 .theme-toggle__icon[hidden] { display: none; }
+
+/* ===== Избранное: сердечко на карточке и счётчик в шапке (КР №4) ===== */
+.favorite-button { position: absolute; top: var(--space-sm); right: var(--space-sm); z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 8px; color: var(--color-muted); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 50%; cursor: pointer; transition: color .2s, border-color .2s; }
+.favorite-button:hover { color: var(--color-sale); border-color: var(--color-sale); }
+.favorite-button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.favorite-button[aria-pressed="true"] { color: var(--color-sale); border-color: var(--color-sale); }
+.favorite-button[aria-pressed="true"] .favorite-button__icon { fill: currentColor; }
