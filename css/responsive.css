@@ -108,3 +108,10 @@ img, video { max-width: 100%; height: auto; }
 @media (min-width: 700px) {
   .theme-toggle { position: static; }
 }
+
+/* --- Счётчик избранного: на мобильном рядом с темой, корзиной и бургером --- */
+.favorites-button { position: absolute; top: 10px; right: calc(var(--space-md) + 156px); }
+
+@media (min-width: 700px) {
+  .favorites-button { position: static; }
+}

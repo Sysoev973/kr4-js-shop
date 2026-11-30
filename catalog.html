@@ -29,6 +29,7 @@
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/cart.js" defer></script>
+  <script src="js/favorites.js" defer></script>
   <script src="js/catalog.js" defer></script>
 </head>
 <body>
@@ -78,6 +79,10 @@
               <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="system-design"> System Design</label></li>
               <li class="catalog-filters__item"><label class="catalog-filters__label"><input type="checkbox" name="category" value="security"> Security</label></li>
             </ul>
+          </fieldset>
+          <fieldset class="catalog-filters__group">
+            <legend class="catalog-filters__legend">Избранное</legend>
+            <label class="catalog-filters__label"><input type="checkbox" id="filter-favorites" name="favorites" value="1"> Только избранное</label>
           </fieldset>
           <fieldset class="catalog-filters__group">
             <legend class="catalog-filters__legend">Сортировка</legend>

@@ -1,7 +1,7 @@
 // Живой каталог (КР №4, ПЗ №16–17): карточки рендерятся из массива products,
-// поиск по названию и источникам, фильтрация по тематике, сортировка.
-// Используются методы массивов (filter, sort, some, includes, map) и
-// безопасный рендер через createElement/textContent (без innerHTML).
+// поиск по названию и источникам, фильтрация по тематике и избранному,
+// сортировка. Используются методы массивов (filter, sort, some, includes,
+// map) и безопасный рендер через createElement/textContent (без innerHTML).
 
 const productsGrid = document.getElementById('products-grid');
 
@@ -9,6 +9,7 @@ if (productsGrid) {
   const filtersForm = document.getElementById('catalog-filters');
   const searchInput = document.getElementById('catalog-search');
   const sortSelect = document.getElementById('catalog-sort');
+  const favoritesCheckbox = document.getElementById('filter-favorites');
   const resetButton = document.getElementById('filters-reset');
   const countElement = document.getElementById('catalog-count');
   const emptyElement = document.getElementById('catalog-empty');
@@ -31,7 +32,7 @@ if (productsGrid) {
   const BADGE_CARD_CLASS = { 'Хит': 'product-card--featured', 'Скидка': 'product-card--discount' };
 
   // Состояние фильтров — один объект
-  const filterState = { query: '', categories: [], sort: '' };
+  const filterState = { query: '', categories: [], sort: '', onlyFavorites: false };
 
   // Склонение: pluralize(3, ['сборник', 'сборника', 'сборников'])
   const pluralize = (count, forms) => {
@@ -60,7 +61,9 @@ if (productsGrid) {
       const subcategory = item.category.split('/').pop();
       const matchesCategory = state.categories.length === 0
         || state.categories.includes(subcategory);
-      return matchesQuery && matchesCategory;
+      const matchesFavorites = !state.onlyFavorites
+        || (typeof isFavorite === 'function' && isFavorite(item.id));
+      return matchesQuery && matchesCategory && matchesFavorites;
     });
     const sorter = SORTERS[state.sort];
     return sorter ? [...filtered].sort(sorter) : filtered;
@@ -159,8 +162,9 @@ if (productsGrid) {
     countElement.textContent = 'Найдено: ' + list.length + ' '
       + pluralize(list.length, ['сборник', 'сборника', 'сборников']);
     emptyElement.hidden = list.length > 0;
-    // Восстановить подписи «В корзине» на свежих карточках (js/cart.js)
+    // Восстановить состояния кнопок на свежих карточках (js/cart.js, js/favorites.js)
     if (typeof updateCartButtons === 'function') updateCartButtons();
+    if (typeof syncFavoriteButtons === 'function') syncFavoriteButtons();
   };
 
   const update = () => renderProducts(applyFilters(products, filterState));
@@ -184,14 +188,39 @@ if (productsGrid) {
     update();
   });
 
+  favoritesCheckbox.addEventListener('change', () => {
+    filterState.onlyFavorites = favoritesCheckbox.checked;
+    update();
+  });
+
+  // Счётчик избранного в шапке просит показать избранное (js/favorites.js)
+  document.addEventListener('show-favorites', () => {
+    favoritesCheckbox.checked = true;
+    filterState.onlyFavorites = true;
+    update();
+  });
+
+  // Снятие сердечка при активном фильтре «Только избранное»
+  // должно убрать карточку из списка
+  document.addEventListener('favoriteschange', () => {
+    if (filterState.onlyFavorites) update();
+  });
+
   resetButton.addEventListener('click', () => {
     filtersForm.reset();
     filterState.query = '';
     filterState.categories = [];
     filterState.sort = '';
+    filterState.onlyFavorites = false;
     update();
     searchInput.focus();
   });
+
+  // Переход со страницы без фильтров: catalog.html?favorites=1
+  if (new URLSearchParams(window.location.search).get('favorites') === '1') {
+    favoritesCheckbox.checked = true;
+    filterState.onlyFavorites = true;
+  }
 
   update();
 }
